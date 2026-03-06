@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فاتورة صيانة كصورة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 0;
+        }
+        .invoice-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 2px solid #000;
+            background-color: #fff;
+            border-radius: 8px;
+        }
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .invoice-details {
+            margin-top: 20px;
+        }
+        .invoice-details table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .invoice-details table th,
+        .invoice-details table td {
+            padding: 8px;
+            text-align: right;
+            border: 1px solid #000;
+        }
+        .invoice-footer {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .total-row {
+            font-weight: bold;
+        }
+        .btn-print {
+            margin-top: 20px;
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        @media print {
+            .btn-print {
+                display: none;
+            }
+            .invoice-container {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                padding: 20px;
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- فاتورة صيانة -->
+<div class="invoice-container" id="invoiceSection">
+    <div class="invoice-header">
+        <h2>مشاريع الإتقان الهندسي المتحدة</h2>
+        <p>إصلاح المركبات وبيع قطع الغيار المستعملة</p>
+        <p>Liwa Sanaya, Sultanate of Oman</p>
+        <p>رقم الهاتف: 97778155</p>
+        <p>رقم الفاتورة: <span id="invoiceNumber">0251</span></p>
+        <p>التاريخ: <span id="invoiceDate"></span></p>
+    </div>
+
+    <div class="invoice-details">
+        <table>
+            <thead>
+                <tr>
+                    <th>التفاصيل</th>
+                    <th>الكمية</th>
+                    <th>المبلغ (ر.ع.)</th>
+                </tr>
+            </thead>
+            <tbody id="invoiceItems">
+                <!-- الفاتورة ستعرض التفاصيل هنا بناءً على المدخلات -->
+                <tr>
+                    <td>تغيير زيت المحرك</td>
+                    <td>1</td>
+                    <td>10.000</td>
+                </tr>
+                <tr>
+                    <td>فحص المحرك</td>
+                    <td>1</td>
+                    <td>15.000</td>
+                </tr>
+                <tr>
+                    <td>استبدال الإطارات</td>
+                    <td>4</td>
+                    <td>5.000</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="2">المجموع الفرعي</td>
+                    <td>30.000</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="2">الضريبة 5%</td>
+                    <td>1.500</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="2">المجموع النهائي</td>
+                    <td>31.500</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="invoice-footer">
+        <p>توقيع المستلم:</p>
+        <p>.............................</p>
+    </div>
+
+    <div class="btn-print">
+        <button class="btn btn-primary" id="downloadBtn">تحميل الفاتورة كصورة</button>
+    </div>
+</div>
+
+<!-- إضافة Canvas لتحويل الفاتورة إلى صورة -->
+<canvas id="canvas" style="display: none;"></canvas>
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script>
+    // تحديث تاريخ الفاتورة إلى التاريخ الحالي
+    const invoiceDate = new Date().toLocaleDateString('ar-SA');
+    document.getElementById('invoiceDate').innerText = invoiceDate;
+    
+    // تحديث رقم الفاتورة
+    document.getElementById('invoiceNumber').innerText = Math.floor(Math.random() * 10000);
+
+    // دالة لتحويل الفاتورة إلى صورة عند النقر على زر التحميل
+    document.getElementById('downloadBtn').addEventListener('click', function () {
+        html2canvas(document.getElementById('invoiceSection')).then(function (canvas) {
+            // تحويل canvas إلى صورة
+            var image = canvas.toDataURL("image/png");
+            var link = document.createElement('a');
+            link.href = image;
+            link.download = 'invoice.png'; // اسم الصورة التي سيتم تحميلها
+            link.click(); // بدء التحميل
+        });
+    });
+</script>
+
+</body>
+</html>
